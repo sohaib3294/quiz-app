@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quiz App</title>
+<style>body{font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0;background:#312e81;color:#fff}.card{background:rgba(255,255,255,.1);padding:2rem;border-radius:16px;width:min(92vw,440px)}button{display:block;width:100%;padding:.8rem;margin:.4rem 0;border:0;border-radius:8px;cursor:pointer}</style></head>
+<body><main class="card"><h1>JavaScript Quiz</h1><div id="box"></div></main><script>
+const qs=[{q:'Which keyword declares a constant?',o:['var','let','const','static'],a:2},
+{q:'What does DOM stand for?',o:['Document Object Model','Data Object Mode','Digital Order Model','Document Oriented Machine'],a:0},
+{q:'Which method adds item to array end?',o:['push()','pop()','shift()','slice()'],a:0},
+{q:'=== checks value and?',o:['type','length','name','scope'],a:0},
+{q:'localStorage data survives?',o:['page reload','nothing','only session','server restart'],a:0}];
+let i=0,score=0;
+function show(){if(i>=qs.length){box.innerHTML=`<h2>Score: ${score}/${qs.length}</h2><button onclick="i=0;score=0;show()">Restart</button>`;return;}
+box.innerHTML=`<p>Question ${i+1}/${qs.length}</p><h3>${qs[i].q}</h3>`+qs[i].o.map((o,j)=>`<button onclick="ans(${j})">${o}</button>`).join('');}
+function ans(j){if(j===qs[i].a)score++;i++;show();}show();
+</script></body></html>
